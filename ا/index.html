@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AUREN — Luxury Skincare</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ivory: #F8F5EF;
+      --champagne: #E8DCCB;
+      --sand: #C8B69D;
+      --gold: #B69A6A;
+      --espresso: #352B25;
+      --gray: #81766B;
+      --white: #FFFFFF;
+      --border: rgba(53, 43, 37, 0.14);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--ivory);
+      color: var(--espresso);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, .serif { font-family: 'Cormorant Garamond', serif; font-weight: 500; letter-spacing: 0.02em; }
+    button, input, select { font-family: inherit; color: inherit; }
+    button { cursor: pointer; background: none; border: 1px solid var(--border); }
+
+    .bar { background: var(--espresso); color: var(--ivory); text-align: center; font-size: 11px; letter-spacing: 0.18em; padding: 8px 16px; }
+    header { position: sticky; top: 0; z-index: 40; background: rgba(248, 245, 239, 0.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
+    .nav { max-width: 1240px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .nav-links { display: flex; gap: 20px; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; }
+    .nav-links a { text-decoration: none; color: var(--espresso); }
+    .logo { font-family: 'Cormorant Garamond', serif; font-size: 24px; letter-spacing: 0.35em; text-decoration: none; color: var(--espresso); }
+    .nav-actions { display: flex; gap: 10px; align-items: center; font-size: 12px; }
+    .pill { padding: 7px 14px; border: 1px solid var(--espresso); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; }
+    .pill.primary { background: var(--espresso); color: var(--ivory); }
+    .pill.gold { border-color: var(--gold); color: var(--espresso); }
+
+    .container { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+    section { padding: 64px 0; border-bottom: 1px solid var(--border); }
+    .alt { background: var(--champagne); }
+
+    .hero { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 36px; align-items: center; padding: 56px 0; }
+    .hero h1 { font-size: clamp(42px, 5vw, 68px); line-height: 1.02; margin-bottom: 18px; }
+    .hero p { color: var(--gray); max-width: 460px; margin-bottom: 24px; }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .frame { aspect-ratio: 4/5; background: var(--champagne); border: 1px solid var(--border); overflow: hidden; }
+    .frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 28px; flex-wrap: wrap; }
+    .sec-head h2 { font-size: 38px; }
+    .muted { color: var(--gray); font-size: 14px; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .card { background: var(--white); border: 1px solid var(--border); padding: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+    .card .thumb { aspect-ratio: 1/1; background: var(--ivory); overflow: hidden; }
+    .card .thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .card-meta { display: flex; justify-content: space-between; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gray); }
+    .card h3 { font-size: 22px; }
+    .price-row { display: flex; justify-content: space-between; align-items: center; font-size: 14px; }
+    .card-actions { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+
+    .controls { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 24px; }
+    .controls input, .controls select { background: var(--white); border: 1px solid var(--border); padding: 9px 12px; font-size: 13px; }
+
+    .routine-box { background: var(--white); border: 1px solid var(--border); padding: 28px; display: grid; gap: 18px; }
+    .q-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .chip { padding: 8px 14px; font-size: 12px; border: 1px solid var(--border); }
+    .chip.active { background: var(--espresso); color: var(--ivory); border-color: var(--espresso); }
+
+    .drawer-backdrop { position: fixed; inset: 0; background: rgba(53,43,37,0.45); display: none; justify-content: flex-end; z-index: 60; }
+    .drawer-backdrop.open { display: flex; }
+    .drawer { width: min(420px, 100%); background: var(--ivory); height: 100%; padding: 24px; display: flex; flex-direction: column; gap: 16px; overflow-y: auto; }
+    .cart-item { display: flex; justify-content: space-between; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--border); font-size: 13px; }
+
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(53,43,37,0.5); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 70; }
+    .modal-backdrop.open { display: flex; }
+    .modal { background: var(--ivory); border: 1px solid var(--border); max-width: 720px; width: 100%; padding: 28px; max-height: 90vh; overflow-y: auto; }
+
+    footer { background: var(--espresso); color: var(--ivory); padding: 48px 24px; }
+    .footer-inner { max-width: 1240px; margin: 0 auto; display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; font-size: 13px; }
+
+    @media (max-width: 960px) {
+      .hero, .grid-4, .grid-3 { grid-template-columns: 1fr 1fr; }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 600px) {
+      .hero, .grid-4, .grid-3 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bar">COMPLIMENTARY SHIPPING ON ORDERS OVER $100 · DEMO PORTFOLIO BUILD</div>
+  <header>
+    <div class="nav">
+      <div class="nav-links">
+        <a href="#shop">Shop</a>
+        <a href="#collections">Collections</a>
+        <a href="#routine">Routine Finder</a>
+        <a href="#journal">Journal</a>
+      </div>
+      <a class="logo" href="#">A U R E N</a>
+      <div class="nav-actions">
+        <button class="pill gold" onclick="openAdmin()">Admin</button>
+        <button class="pill" onclick="openWishlist()">Saved (<span id="wishCount">0</span>)</button>
+        <button class="pill primary" onclick="openCart()">Bag (<span id="cartCount">0</span>)</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" style="border-bottom:none;">
+      <div>
+        <div class="muted" style="letter-spacing:0.2em;text-transform:uppercase;font-size:11px;margin-bottom:12px;">Your Skin. Your Ritual.</div>
+        <h1>The Art of<br>Everyday Radiance.</h1>
+        <p>Thoughtfully crafted skincare essentials designed to elevate your everyday ritual with calm editorial simplicity.</p>
+        <div class="cta-row">
+          <a class="pill primary" href="#shop" style="text-decoration:none;">Discover the Collection</a>
+          <a class="pill" href="#routine" style="text-decoration:none;">Routine Finder</a>
+        </div>
+      </div>
+      <div class="frame">
+        <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=900&q=80" alt="AUREN luxury skincare bottles" />
+      </div>
+    </section>
+
+    <section id="collections" class="alt" style="margin:0 -24px;padding:56px 24px;">
+      <div class="sec-head">
+        <div>
+          <h2>Featured Collections</h2>
+          <p class="muted">Three curated edits built around daily calm and barrier care.</p>
+        </div>
+      </div>
+      <div class="grid-3" id="collectionsGrid"></div>
+    </section>
+
+    <section id="shop">
+      <div class="sec-head">
+        <div>
+          <h2>Shop All</h2>
+          <p class="muted">12 demonstration formulations · Filter, search, quick view, or add to bag.</p>
+        </div>
+      </div>
+      <div class="controls">
+        <input id="searchInput" type="search" placeholder="Search products..." oninput="renderProducts()" />
+        <select id="categoryFilter" onchange="renderProducts()">
+          <option value="ALL">All Categories</option>
+          <option value="CLEANSERS">Cleansers</option>
+          <option value="SERUMS">Serums</option>
+          <option value="MOISTURIZERS">Moisturizers</option>
+          <option value="SPECIAL CARE">Special Care</option>
+        </select>
+        <select id="sortSelect" onchange="renderProducts()">
+          <option value="featured">Sort: Featured</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="rating">Rating: High to Low</option>
+        </select>
+      </div>
+      <div class="grid-4" id="productsGrid"></div>
+    </section>
+
+    <section id="routine">
+      <div class="sec-head">
+        <div>
+          <h2>Routine Finder</h2>
+          <p class="muted">Discovery experience only — not medical advice.</p>
+        </div>
+      </div>
+      <div class="routine-box">
+        <div>
+          <div class="card-meta" style="margin-bottom:8px;">1. Main Goal</div>
+          <div class="q-row" id="goalChips">
+            <button class="chip active" data-goal="hydration" onclick="setGoal(this)">Hydration</button>
+            <button class="chip" data-goal="radiance" onclick="setGoal(this)">Radiance</button>
+            <button class="chip" data-goal="barrier" onclick="setGoal(this)">Barrier Repair</button>
+          </div>
+        </div>
+        <div id="routineResult" class="grid-3"></div>
+      </div>
+    </section>
+
+    <section id="journal">
+      <div class="sec-head">
+        <div>
+          <h2>The Journal</h2>
+          <p class="muted">Editorial notes on rituals, textures, and mindful care.</p>
+        </div>
+      </div>
+      <div class="grid-3" id="journalGrid"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="logo" style="color:var(--ivory);">A U R E N</div>
+        <p class="muted" style="color:var(--sand);margin-top:8px;">Your Skin. Your Ritual. Demo catalog & client-side state.</p>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center;">
+        <input id="newsletterEmail" type="email" placeholder="Email address" style="padding:9px 12px;background:transparent;border:1px solid var(--sand);color:var(--ivory);" />
+        <button class="pill" style="border-color:var(--gold);color:var(--ivory);" onclick="subscribe()">Join</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer -->
+  <div class="drawer-backdrop" id="cartDrawer" onclick="if(event.target===this)closeCart()">
+    <div class="drawer">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h3 style="font-size:28px;">Shopping Bag</h3>
+        <button class="pill" onclick="closeCart()">Close</button>
+      </div>
+      <div id="cartItems"></div>
+      <div style="margin-top:auto;border-top:1px solid var(--border);padding-top:14px;display:grid;gap:10px;">
+        <div style="display:flex;gap:8px;">
+          <input id="couponInput" placeholder="Code: AUREN10" style="flex:1;padding:8px 10px;border:1px solid var(--border);background:var(--white);" />
+          <button class="pill" onclick="renderCart()">Apply</button>
+        </div>
+        <div style="display:flex;justify-content:space-between;"><span>Total</span><strong id="cartTotal">$0.00</strong></div>
+        <button class="pill primary" onclick="checkoutDemo()">Demo Checkout</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick View / Admin Modal -->
+  <div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this)closeModal()">
+    <div class="modal" id="modalContent"></div>
+  </div>
+
+  <script>
+    const DEFAULT_PRODUCTS = [
+      { id: 1, sku: 'AUR-CL-01', name: 'Gentle Daily Cleanser', category: 'CLEANSERS', price: 42, rating: 4.8, best: true, goal: 'barrier', img: 'https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=600&q=80', desc: 'Low-foam cream cleanser for daily comfort.' },
+      { id: 2, sku: 'AUR-CL-02', name: 'Soft Renewal Cleansing Balm', category: 'CLEANSERS', price: 54, rating: 4.9, best: false, goal: 'hydration', img: 'https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?auto=format&fit=crop&w=600&q=80', desc: 'Melting oil-balm that rinses clean without tightness.' },
+      { id: 3, sku: 'AUR-SR-01', name: 'The Hydration Serum', category: 'SERUMS', price: 78, rating: 4.9, best: true, goal: 'hydration', img: 'https://images.unsplash.com/photo-1617897903246-719242758050?auto=format&fit=crop&w=600&q=80', desc: 'Multi-weight humectant essence for supple skin.' },
+      { id: 4, sku: 'AUR-SR-02', name: 'Radiance Vitamin C Serum', category: 'SERUMS', price: 86, rating: 4.7, best: true, goal: 'radiance', img: 'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=600&q=80', desc: 'Brightening daily concentrate with calm finish.' },
+      { id: 5, sku: 'AUR-SR-03', name: 'Barrier Support Serum', category: 'SERUMS', price: 82, rating: 4.8, best: false, goal: 'barrier', img: 'https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&w=600&q=80', desc: 'Soothing lipid serum for stressed routines.' },
+      { id: 6, sku: 'AUR-MO-01', name: 'Daily Comfort Cream', category: 'MOISTURIZERS', price: 68, rating: 4.8, best: true, goal: 'hydration', img: 'https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?auto=format&fit=crop&w=600&q=80', desc: 'Velvet emulsion for balanced daytime wear.' },
+      { id: 7, sku: 'AUR-MO-02', name: 'Deep Hydration Moisturizer', category: 'MOISTURIZERS', price: 74, rating: 4.7, best: false, goal: 'hydration', img: 'https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=600&q=80', desc: 'Rich cushion cream for dry climates.' },
+      { id: 8, sku: 'AUR-MO-03', name: 'Overnight Recovery Cream', category: 'MOISTURIZERS', price: 92, rating: 4.9, best: true, goal: 'barrier', img: 'https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=600&q=80', desc: 'Restorative night mask for morning softness.' },
+      { id: 9, sku: 'AUR-SP-01', name: 'Eye Contour Cream', category: 'SPECIAL CARE', price: 64, rating: 4.6, best: false, goal: 'radiance', img: 'https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=600&q=80', desc: 'Lightweight peptide-style demo eye care.' },
+      { id: 10, sku: 'AUR-SP-02', name: 'Gentle Exfoliating Toner', category: 'SPECIAL CARE', price: 48, rating: 4.7, best: false, goal: 'radiance', img: 'https://images.unsplash.com/photo-1612817288484-6f916006741a?auto=format&fit=crop&w=600&q=80', desc: 'Refining mist for smooth texture.' },
+      { id: 11, sku: 'AUR-SP-03', name: 'Daily SPF 50 Sunscreen', category: 'SPECIAL CARE', price: 52, rating: 4.8, best: true, goal: 'radiance', img: 'https://images.unsplash.com/photo-1526947425960-945c6e72858f?auto=format&fit=crop&w=600&q=80', desc: 'Invisible fluid protection with zero white cast.' },
+      { id: 12, sku: 'AUR-SP-04', name: 'Overnight Lip Treatment', category: 'SPECIAL CARE', price: 34, rating: 4.9, best: false, goal: 'hydration', img: 'https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=600&q=80', desc: 'Nourishing botanical salve for lips.' }
+    ];
+
+    const COLLECTIONS = [
+      { title: 'The Daily Ritual', desc: 'Cleanse, hydrate, and protect in three calm steps.', cat: 'CLEANSERS' },
+      { title: 'Hydration Essentials', desc: 'Dewy serums and creams for lasting moisture.', cat: 'SERUMS' },
+      { title: 'Night Ritual', desc: 'Unwind with restorative evening textures.', cat: 'MOISTURIZERS' }
+    ];
+
+    const JOURNAL = [
+      { cat: 'Skincare Rituals', title: 'Why Slower Evenings Change Your Routine', read: '4 min read' },
+      { cat: 'Ingredients', title: 'Understanding Humectants Without the Noise', read: '5 min read' },
+      { cat: 'Brand Stories', title: 'Designing AUREN Around Warm Minimalism', read: '3 min read' }
+    ];
+
+    let state = JSON.parse(localStorage.getItem('auren_state') || 'null') || {
+      products: DEFAULT_PRODUCTS,
+      cart: [],
+      wishlist: [],
+      goal: 'hydration'
+    };
+
+    function save() {
+      localStorage.setItem('auren_state', JSON.stringify(state));
+      updateBadges();
+    }
+
+    function updateBadges() {
+      document.getElementById('cartCount').textContent = state.cart.reduce((s, i) => s + i.qty, 0);
+      document.getElementById('wishCount').textContent = state.wishlist.length;
+    }
+
+    function renderCollections() {
+      document.getElementById('collectionsGrid').innerHTML = COLLECTIONS.map(c => `
+        <div class="card">
+          <div>
+            <div class="card-meta">Collection</div>
+            <h3 style="margin-top:6px;">${c.title}</h3>
+            <p class="muted" style="margin-top:6px;">${c.desc}</p>
+          </div>
+          <button class="pill" onclick="filterByCategory('${c.cat}')">Explore Collection</button>
+        </div>
+      `).join('');
+    }
+
+    function filterByCategory(cat) {
+      document.getElementById('categoryFilter').value = cat;
+      renderProducts();
+      document.getElementById('shop').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function renderProducts() {
+      const q = document.getElementById('searchInput').value.toLowerCase();
+      const cat = document.getElementById('categoryFilter').value;
+      const sort = document.getElementById('sortSelect').value;
+
+      let list = state.products.filter(p =>
+        (cat === 'ALL' || p.category === cat) &&
+        (p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q))
+      );
+
+      if (sort === 'price-asc') list.sort((a, b) => a.price - b.price);
+      if (sort === 'price-desc') list.sort((a, b) => b.price - a.price);
+      if (sort === 'rating') list.sort((a, b) => b.rating - a.rating);
+
+      document.getElementById('productsGrid').innerHTML = list.map(p => {
+        const saved = state.wishlist.includes(p.id);
+        return `
+          <div class="card">
+            <div class="thumb" onclick="openProduct(${p.id})" style="cursor:pointer;"><img src="${p.img}" alt="${p.name}" /></div>
+            <div class="card-meta"><span>${p.category}</span><span>★ ${p.rating}</span></div>
+            <h3>${p.name}</h3>
+            <p class="muted" style="font-size:13px;">${p.desc}</p>
+            <div class="price-row"><strong>$${p.price}.00</strong><span class="muted">${p.sku}</span></div>
+            <div class="card-actions">
+              <button class="pill primary" onclick="addToCart(${p.id})">Add to Bag</button>
+              <button class="pill" onclick="toggleWish(${p.id})">${saved ? '♥' : '♡'}</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function setGoal(el) {
+      document.querySelectorAll('#goalChips .chip').forEach(b => b.classList.remove('active'));
+      el.classList.add('active');
+      state.goal = el.dataset.goal;
+      renderRoutine();
+    }
+
+    function renderRoutine() {
+      const picks = state.products.filter(p => p.goal === state.goal).slice(0, 3);
+      document.getElementById('routineResult').innerHTML = picks.map(p => `
+        <div class="card">
+          <div class="card-meta">Recommended</div>
+          <h3>${p.name}</h3>
+          <p class="muted">${p.desc}</p>
+          <button class="pill primary" onclick="addToCart(${p.id})">Add · $${p.price}</button>
+        </div>
+      `).join('');
+    }
+
+    function renderJournal() {
+      document.getElementById('journalGrid').innerHTML = JOURNAL.map(a => `
+        <div class="card">
+          <div class="card-meta"><span>${a.cat}</span><span>${a.read}</span></div>
+          <h3>${a.title}</h3>
+          <p class="muted">Sample editorial preview for portfolio presentation.</p>
+        </div>
+      `).join('');
+    }
+
+    function addToCart(id) {
+      const item = state.cart.find(i => i.id === id);
+      if (item) item.qty += 1;
+      else state.cart.push({ id, qty: 1 });
+      save();
+      openCart();
+    }
+
+    function toggleWish(id) {
+      if (state.wishlist.includes(id)) state.wishlist = state.wishlist.filter(x => x !== id);
+      else state.wishlist.push(id);
+      save();
+      renderProducts();
+    }
+
+    function openCart() {
+      renderCart();
+      document.getElementById('cartDrawer').classList.add('open');
+    }
+    function closeCart() { document.getElementById('cartDrawer').classList.remove('open'); }
+
+    function renderCart() {
+      const wrap = document.getElementById('cartItems');
+      if (!state.cart.length) {
+        wrap.innerHTML = '<p class="muted">Your bag is empty.</p>';
+        document.getElementById('cartTotal').textContent = '$0.00';
+        return;
+      }
+      let subtotal = 0;
+      wrap.innerHTML = state.cart.map(ci => {
+        const p = state.products.find(x => x.id === ci.id);
+        if (!p) return '';
+        subtotal += p.price * ci.qty;
+        return `
+          <div class="cart-item">
+            <div><strong>${p.name}</strong><div class="muted">$${p.price} × ${ci.qty}</div></div>
+            <div style="display:flex;gap:6px;align-items:center;">
+              <button class="pill" onclick="changeQty(${p.id},-1)">-</button>
+              <button class="pill" onclick="changeQty(${p.id},1)">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+      const code = document.getElementById('couponInput').value.trim().toUpperCase();
+      const total = code === 'AUREN10' ? subtotal * 0.9 : subtotal;
+      document.getElementById('cartTotal').textContent = `$${total.toFixed(2)}`;
+    }
+
+    function changeQty(id, d) {
+      const it = state.cart.find(i => i.id === id);
+      if (!it) return;
+      it.qty += d;
+      if (it.qty <= 0) state.cart = state.cart.filter(i => i.id !== id);
+      save();
+      renderCart();
+    }
+
+    function checkoutDemo() {
+      if (!state.cart.length) return alert('Bag is empty.');
+      const orderId = 'AUR-' + Math.floor(100000 + Math.random() * 900000);
+      state.cart = [];
+      save();
+      closeCart();
+      alert(`Demo Order Confirmed: ${orderId}`);
+    }
+
+    function openProduct(id) {
+      const p = state.products.find(x => x.id === id);
+      document.getElementById('modalContent').innerHTML = `
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+          <img src="${p.img}" alt="${p.name}" style="width:100%;aspect-ratio:1/1;object-fit:cover;" />
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div class="card-meta">${p.category} · ${p.sku}</div>
+            <h2 style="font-size:32px;">${p.name}</h2>
+            <p class="muted">${p.desc}</p>
+            <strong>$${p.price}.00</strong>
+            <button class="pill primary" onclick="addToCart(${p.id});closeModal();">Add to Bag</button>
+            <button class="pill" onclick="closeModal()">Close</button>
+          </div>
+        </div>
+      `;
+      document.getElementById('modalBackdrop').classList.add('open');
+    }
+
+    function openWishlist() {
+      const items = state.products.filter(p => state.wishlist.includes(p.id));
+      document.getElementById('modalContent').innerHTML = `
+        <h2 style="font-size:32px;margin-bottom:14px;">Saved Items</h2>
+        ${items.length ? items.map(p => `<div class="cart-item"><span>${p.name} — $${p.price}</span><button class="pill primary" onclick="addToCart(${p.id});closeModal();">Add to Bag</button></div>`).join('') : '<p class="muted">No saved items yet.</p>'}
+        <button class="pill" style="margin-top:14px;" onclick="closeModal()">Close</button>
+      `;
+      document.getElementById('modalBackdrop').classList.add('open');
+    }
+
+    function openAdmin() {
+      document.getElementById('modalContent').innerHTML = `
+        <h2 style="font-size:32px;margin-bottom:12px;">Admin Demo — Add Product</h2>
+        <div style="display:grid;gap:10px;">
+          <input id="admName" placeholder="Product Name" style="padding:9px;border:1px solid var(--border);background:var(--white);" />
+          <input id="admPrice" type="number" placeholder="Price (USD)" style="padding:9px;border:1px solid var(--border);background:var(--white);" />
+          <select id="admCat" style="padding:9px;border:1px solid var(--border);background:var(--white);">
+            <option value="SERUMS">SERUMS</option>
+            <option value="CLEANSERS">CLEANSERS</option>
+            <option value="MOISTURIZERS">MOISTURIZERS</option>
+            <option value="SPECIAL CARE">SPECIAL CARE</option>
+          </select>
+          <div style="display:flex;gap:8px;">
+            <button class="pill primary" onclick="addAdminProduct()">Save Product</button>
+            <button class="pill" onclick="closeModal()">Close</button>
+          </div>
+        </div>
+      `;
+      document.getElementById('modalBackdrop').classList.add('open');
+    }
+
+    function addAdminProduct() {
+      const name = document.getElementById('admName').value.trim();
+      const price = Number(document.getElementById('admPrice').value);
+      const category = document.getElementById('admCat').value;
+      if (!name || !price) return;
+      state.products.unshift({
+        id: Date.now(),
+        sku: 'AUR-NEW',
+        name,
+        category,
+        price,
+        rating: 5.0,
+        goal: 'hydration',
+        img: 'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=600&q=80',
+        desc: 'Added via AUREN demo admin.'
+      });
+      save();
+      renderProducts();
+      closeModal();
+    }
+
+    function closeModal() { document.getElementById('modalBackdrop').classList.remove('open'); }
+    function subscribe() {
+      const v = document.getElementById('newsletterEmail').value.trim();
+      if (!v) return;
+      alert('Subscribed (demo): ' + v);
+      document.getElementById('newsletterEmail').value = '';
+    }
+
+    renderCollections();
+    renderProducts();
+    renderRoutine();
+    renderJournal();
+    updateBadges();
+  </script>
+</body>
+</html>
